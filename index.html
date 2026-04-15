@@ -1,0 +1,1171 @@
+
+<!DOCTYPE html>
+<html lang="fr" data-theme="dark">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Shepha Shop — Services digitaux : Data MTN, VPN, Sites Web, Apps Premium, Formations. Côte d'Ivoire.">
+<title>Shepha Shop | Services Digitaux — CI</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400&family=DM+Sans:wght@300;400;500;700&display=swap" rel="stylesheet">
+<style>
+/* ═══ VARIABLES ═══ */
+:root {
+  --gold:#c9a84c;--gold2:#e8cc80;--gold3:#f5e6b8;
+  --glow:rgba(201,168,76,0.22);
+  --green:#25d366;--radius:4px;
+}
+[data-theme="dark"]{
+  --bg:#030303;--bg1:#060606;--bg2:#090909;
+  --card:#0e0e0e;--card2:#131313;
+  --text:#f2ede4;--muted:rgba(242,237,228,0.55);--dim:rgba(242,237,228,0.28);
+  --border:rgba(201,168,76,0.12);--border2:rgba(201,168,76,0.32);
+  --overlay:rgba(0,0,0,0.72);
+}
+[data-theme="light"]{
+  --bg:#f8f4ed;--bg1:#f0ead8;--bg2:#e8e0cc;
+  --card:#ffffff;--card2:#f5efe0;
+  --text:#1a1200;--muted:rgba(26,18,0,0.62);--dim:rgba(26,18,0,0.38);
+  --border:rgba(150,110,20,0.18);--border2:rgba(150,110,20,0.4);
+  --overlay:rgba(248,244,237,0.8);
+}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0;}
+html{scroll-behavior:smooth;font-size:16px;}
+body{background:var(--bg);color:var(--text);font-family:'DM Sans',sans-serif;overflow-x:hidden;-webkit-font-smoothing:antialiased;transition:background 0.4s,color 0.4s;}
+img{display:block;max-width:100%;}
+a{text-decoration:none;color:inherit;}
+button{font-family:inherit;}
+::selection{background:var(--gold);color:#000;}
+
+/* ═══ LOADING ═══ */
+#loader{position:fixed;inset:0;z-index:99999;background:var(--bg);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:30px;transition:opacity 0.8s,visibility 0.8s;}
+#loader.done{opacity:0;visibility:hidden;pointer-events:none;}
+.loader-logo{font-family:'Playfair Display',serif;font-size:2rem;letter-spacing:4px;color:var(--gold2);opacity:0;animation:loaderFadeIn 0.8s 0.3s forwards;}
+.loader-logo span{color:var(--gold);}
+.loader-bar-wrap{width:200px;height:2px;background:rgba(201,168,76,0.15);overflow:hidden;border-radius:2px;opacity:0;animation:loaderFadeIn 0.6s 0.6s forwards;}
+.loader-bar{height:100%;background:linear-gradient(90deg,var(--gold),var(--gold2));width:0;animation:loadBar 2.2s 0.8s ease-out forwards;border-radius:2px;}
+.loader-pct{font-size:0.65rem;letter-spacing:4px;color:var(--muted);opacity:0;animation:loaderFadeIn 0.6s 0.9s forwards;}
+@keyframes loaderFadeIn{to{opacity:1;}}
+@keyframes loadBar{to{width:100%;}}
+
+/* ═══ LUFFY BACKGROUND ═══ */
+#luffyBg{
+  position:fixed;inset:0;z-index:0;pointer-events:none;
+  background-image:url('https://i.pinimg.com/originals/4c/44/a0/4c44a066dd3e7ba72437946bbee20e9a.jpg');
+  background-size:cover;background-position:center top;background-repeat:no-repeat;
+  opacity:0.13;transition:opacity 0.4s;
+}
+[data-theme="light"] #luffyBg{opacity:0.07;}
+#noise{position:fixed;inset:0;z-index:1;pointer-events:none;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='200' height='200' filter='url(%23n)' opacity='1'/%3E%3C/svg%3E");opacity:0.018;}
+
+/* ═══ NAVBAR ═══ */
+#nav{position:fixed;top:0;left:0;right:0;z-index:500;padding:20px 32px;display:flex;align-items:center;justify-content:space-between;gap:12px;transition:all 0.4s;}
+#nav.scrolled{padding:12px 32px;background:var(--overlay);backdrop-filter:blur(20px);border-bottom:1px solid var(--border);}
+.nav-brand{font-family:'Playfair Display',serif;font-size:1.2rem;letter-spacing:3px;color:var(--gold2);flex-shrink:0;}
+.nav-brand span{color:var(--gold);}
+.nav-menu{display:flex;align-items:center;gap:28px;list-style:none;}
+.nav-menu a{font-size:0.68rem;letter-spacing:2px;text-transform:uppercase;font-weight:500;color:var(--muted);transition:color 0.3s;}
+.nav-menu a:hover{color:var(--gold2);}
+.nav-right{display:flex;align-items:center;gap:10px;}
+.nav-wa{display:flex;align-items:center;gap:8px;padding:9px 18px;border:1px solid var(--border2);color:var(--gold2);font-size:0.66rem;letter-spacing:1.5px;text-transform:uppercase;font-weight:700;border-radius:var(--radius);transition:all 0.3s;white-space:nowrap;}
+.nav-wa:hover{background:var(--gold);color:#000;border-color:var(--gold);}
+/* THEME TOGGLE */
+#themeToggle{background:var(--card);border:1px solid var(--border2);color:var(--gold);border-radius:50px;padding:7px 14px;font-size:0.75rem;cursor:pointer;transition:all 0.3s;white-space:nowrap;display:flex;align-items:center;gap:6px;}
+#themeToggle:hover{background:var(--gold);color:#000;border-color:var(--gold);}
+.hamburger{display:none;flex-direction:column;gap:5px;cursor:pointer;border:none;background:none;padding:6px;}
+.hamburger span{display:block;width:22px;height:2px;background:var(--gold2);border-radius:2px;transition:all 0.3s;}
+.mobile-menu{display:none;position:fixed;inset:0;z-index:490;background:var(--overlay);backdrop-filter:blur(30px);flex-direction:column;align-items:center;justify-content:center;gap:36px;}
+.mobile-menu.open{display:flex;}
+.mobile-menu a{font-family:'Playfair Display',serif;font-size:2rem;color:var(--muted);transition:color 0.3s;}
+.mobile-menu a:hover{color:var(--gold2);}
+.mob-close{position:absolute;top:24px;right:24px;background:none;border:none;color:var(--gold);font-size:2rem;cursor:pointer;}
+
+/* ═══ MUSIC PLAYER — intégré dans la navbar ═══ */
+#musicBar{
+  display:flex;align-items:center;gap:8px;
+  background:rgba(201,168,76,0.07);
+  border:1px solid var(--border2);
+  border-radius:50px;
+  padding:6px 14px;
+  opacity:0;transition:opacity 0.5s;
+  touch-action:manipulation;
+  flex-shrink:0;
+}
+#musicBar.vis{opacity:1;}
+.mb-label{font-size:0.58rem;letter-spacing:1.5px;color:var(--gold2);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:90px;}
+#musicToggle{
+  background:var(--gold);
+  border:none;
+  color:#000;
+  border-radius:50%;
+  width:28px;height:28px;
+  font-size:0.8rem;
+  display:flex;align-items:center;justify-content:center;
+  cursor:pointer;
+  flex-shrink:0;
+  transition:all 0.2s;
+  -webkit-tap-highlight-color:transparent;
+  touch-action:manipulation;
+}
+#musicToggle:active{transform:scale(0.9);}
+#volSlider{width:56px;accent-color:var(--gold);cursor:pointer;flex-shrink:0;touch-action:manipulation;}
+#volIcon{font-size:0.8rem;flex-shrink:0;}
+
+/* ═══ HERO ═══ */
+#hero{position:relative;z-index:2;min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:130px 24px 90px;overflow:hidden;}
+.blob{position:absolute;border-radius:50%;filter:blur(90px);pointer-events:none;opacity:0.1;}
+.blob-1{width:500px;height:500px;background:var(--gold);top:-10%;left:-10%;animation:blobMove 12s ease-in-out infinite alternate;}
+.blob-2{width:350px;height:350px;background:#6b4e1a;bottom:-10%;right:-5%;animation:blobMove 16s ease-in-out infinite alternate-reverse;}
+@keyframes blobMove{0%{transform:translate(0,0);}100%{transform:translate(25px,18px);}}
+.hero-badge{display:inline-flex;align-items:center;gap:10px;border:1px solid var(--border2);border-radius:100px;padding:8px 20px;margin-bottom:28px;font-size:0.63rem;letter-spacing:3px;text-transform:uppercase;color:var(--gold2);background:rgba(201,168,76,0.06);opacity:0;animation:slideDown 0.9s 2.8s forwards;}
+.hero-badge-dot{width:6px;height:6px;border-radius:50%;background:var(--gold);animation:pulse 2s infinite;}
+@keyframes pulse{0%,100%{box-shadow:0 0 0 0 rgba(201,168,76,0.6);}50%{box-shadow:0 0 0 6px rgba(201,168,76,0);}}
+.hero-photo-wrap{position:relative;margin-bottom:32px;opacity:0;animation:fadeIn 1s 2.9s forwards;}
+.hero-photo-ring{width:130px;height:130px;border-radius:50%;border:2px solid var(--gold);padding:4px;margin:0 auto;box-shadow:0 0 50px rgba(201,168,76,0.22);position:relative;}
+.hero-photo-ring::before{content:'';position:absolute;inset:-10px;border-radius:50%;border:1px dashed rgba(201,168,76,0.3);animation:rotateSlow 20s linear infinite;}
+@keyframes rotateSlow{to{transform:rotate(360deg);}}
+.hero-logo-txt{width:100%;height:100%;border-radius:50%;display:flex;align-items:center;justify-content:center;background:linear-gradient(135deg,#0a0a0a,#1a1200);font-family:'Playfair Display',serif;font-size:2.2rem;font-weight:900;color:var(--gold);}
+.hero-status{position:absolute;bottom:4px;right:calc(50% - 70px);background:var(--gold);color:#000;font-size:0.52rem;font-weight:700;letter-spacing:1.5px;text-transform:uppercase;padding:4px 10px;border-radius:20px;white-space:nowrap;}
+.hero-eyebrow{font-size:0.65rem;letter-spacing:4px;text-transform:uppercase;color:var(--gold);margin-bottom:14px;opacity:0;animation:slideDown 0.9s 3s forwards;}
+.hero-h1{font-family:'Playfair Display',serif;font-size:clamp(2.8rem,8vw,7rem);font-weight:900;line-height:0.92;letter-spacing:-2px;margin-bottom:24px;opacity:0;animation:slideDown 1s 3.1s forwards;}
+.hero-h1 .line1{display:block;}
+.hero-h1 .line2{display:block;font-style:italic;font-weight:400;color:transparent;-webkit-text-stroke:1px var(--gold);}
+.hero-h1 .line3{display:block;color:var(--gold2);}
+.hero-desc{font-size:0.95rem;color:var(--muted);max-width:480px;line-height:1.85;margin:0 auto 40px;opacity:0;animation:slideDown 1s 3.25s forwards;}
+.hero-btns{display:flex;gap:14px;justify-content:center;flex-wrap:wrap;opacity:0;animation:slideDown 1s 3.4s forwards;}
+.btn-gold{padding:15px 34px;background:var(--gold);color:#000;font-weight:700;font-size:0.7rem;letter-spacing:2px;text-transform:uppercase;border-radius:var(--radius);border:none;transition:all 0.3s;cursor:pointer;}
+.btn-gold:hover{box-shadow:0 10px 40px rgba(201,168,76,0.4);transform:translateY(-2px);}
+.btn-ghost{padding:15px 34px;border:1px solid var(--border2);color:var(--gold2);font-weight:700;font-size:0.7rem;letter-spacing:2px;text-transform:uppercase;border-radius:var(--radius);background:transparent;transition:all 0.3s;cursor:pointer;}
+.btn-ghost:hover{background:rgba(201,168,76,0.07);transform:translateY(-2px);}
+.hero-kpis{display:flex;gap:0;margin-top:60px;border:1px solid var(--border);border-radius:var(--radius);overflow:hidden;opacity:0;animation:slideDown 1s 3.55s forwards;background:var(--overlay);backdrop-filter:blur(10px);}
+.hero-kpi{flex:1;padding:22px 20px;text-align:center;border-right:1px solid var(--border);}
+.hero-kpi:last-child{border-right:none;}
+.kpi-num{font-family:'Playfair Display',serif;font-size:1.9rem;font-weight:700;color:var(--gold);display:block;line-height:1;margin-bottom:4px;}
+.kpi-lbl{font-size:0.58rem;letter-spacing:2px;text-transform:uppercase;color:var(--muted);}
+@keyframes slideDown{from{opacity:0;transform:translateY(24px);}to{opacity:1;transform:translateY(0);}}
+@keyframes fadeIn{from{opacity:0;}to{opacity:1;}}
+
+/* ═══ TICKER ═══ */
+#ticker{position:relative;z-index:2;border-top:1px solid var(--border);border-bottom:1px solid var(--border);background:var(--bg1);padding:14px 0;overflow:hidden;}
+.ticker-inner{display:flex;white-space:nowrap;animation:ticker 25s linear infinite;width:max-content;}
+@keyframes ticker{0%{transform:translateX(0);}100%{transform:translateX(-50%);}}
+.ticker-item{display:inline-flex;align-items:center;gap:14px;padding:0 28px;font-size:0.65rem;letter-spacing:3px;text-transform:uppercase;color:var(--muted);}
+.ticker-dot{width:4px;height:4px;border-radius:50%;background:var(--gold);flex-shrink:0;}
+
+/* ═══ COUNTDOWN ═══ */
+#countdown{position:relative;z-index:2;background:var(--bg1);border-bottom:1px solid var(--border);padding:16px 24px;display:flex;align-items:center;justify-content:center;gap:20px;flex-wrap:wrap;}
+.cd-badge{display:inline-flex;align-items:center;gap:8px;background:rgba(201,168,76,0.1);border:1px solid var(--border2);border-radius:100px;padding:5px 14px;font-size:0.6rem;letter-spacing:2px;text-transform:uppercase;color:var(--gold2);}
+.cd-fire{animation:fireShake 0.5s infinite alternate;}
+@keyframes fireShake{0%{transform:rotate(-5deg);}100%{transform:rotate(5deg);}}
+.cd-units{display:flex;gap:8px;align-items:center;}
+.cd-box{text-align:center;min-width:48px;background:rgba(201,168,76,0.07);border:1px solid var(--border);padding:9px 12px;border-radius:var(--radius);}
+.cd-n{font-family:'Playfair Display',serif;font-size:1.5rem;font-weight:700;color:var(--gold);display:block;line-height:1;}
+.cd-l{font-size:0.48rem;letter-spacing:2px;text-transform:uppercase;color:var(--dim);margin-top:2px;}
+.cd-colon{font-size:1.2rem;color:var(--gold);opacity:0.4;animation:colonBlink 1s infinite;}
+@keyframes colonBlink{0%,100%{opacity:0.4;}50%{opacity:0;}}
+.cd-text{font-size:0.8rem;color:var(--text);}
+.cd-text strong{color:var(--gold2);}
+
+/* ═══ LIVEBAR ═══ */
+#livebar{position:relative;z-index:2;background:var(--bg2);border-bottom:1px solid var(--border);padding:14px 24px;display:flex;align-items:center;justify-content:center;gap:28px;flex-wrap:wrap;}
+.lb-item{display:flex;align-items:center;gap:8px;font-size:0.7rem;color:var(--muted);}
+.lb-dot{width:7px;height:7px;border-radius:50%;background:var(--gold);animation:pulse 2s infinite;}
+.lb-val{color:var(--gold2);font-weight:600;}
+
+/* ═══ SECTION LAYOUT ═══ */
+.sec{max-width:1160px;margin:0 auto;padding:80px 32px;}
+section{position:relative;z-index:2;}
+.sec-label{display:flex;align-items:center;gap:12px;font-size:0.6rem;letter-spacing:4px;text-transform:uppercase;color:var(--gold);margin-bottom:14px;}
+.sec-label::before{content:'';width:28px;height:1px;background:var(--gold);}
+.sec-h2{font-family:'Playfair Display',serif;font-size:clamp(2rem,5vw,4rem);font-weight:900;line-height:1;letter-spacing:-2px;margin-bottom:18px;}
+.sec-h2 em{font-style:italic;font-weight:400;color:transparent;-webkit-text-stroke:1px var(--gold);}
+.sec-p{font-size:0.92rem;color:var(--muted);max-width:560px;line-height:1.85;margin-bottom:36px;}
+.rv,.rv-l,.rv-r{opacity:0;transform:translateY(28px);transition:opacity 0.8s cubic-bezier(0.16,1,0.3,1),transform 0.8s cubic-bezier(0.16,1,0.3,1);}
+.rv-l{transform:translateX(-36px);}
+.rv-r{transform:translateX(36px);}
+.rv.in,.rv-l.in,.rv-r.in{opacity:1;transform:none;}
+
+/* ═══ SERVICES ═══ */
+#services{background:linear-gradient(180deg,var(--bg) 0%,var(--bg1) 100%);}
+.svc-search-wrap{position:relative;max-width:380px;margin-bottom:0;}
+.svc-search{width:100%;padding:13px 18px 13px 44px;background:var(--card);border:1px solid var(--border);color:var(--text);font-family:'DM Sans',sans-serif;font-size:0.85rem;border-radius:var(--radius);outline:none;transition:all 0.3s;}
+.svc-search:focus{border-color:var(--gold);}
+.svc-search::placeholder{color:var(--dim);}
+.svc-search-ico{position:absolute;left:15px;top:50%;transform:translateY(-50%);color:var(--gold);font-size:1rem;}
+
+/* SERVICE GRID */
+.svc-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:56px;}
+
+/* SERVICE CARD */
+.svc-card{
+  position:relative;
+  padding:0;
+  background:var(--card);
+  border:1px solid var(--border);
+  border-radius:10px;
+  overflow:hidden;
+  cursor:pointer;
+  transition:border-color 0.35s,transform 0.35s,box-shadow 0.35s;
+  display:flex;flex-direction:column;
+}
+.svc-card:hover{border-color:var(--gold);transform:translateY(-5px);box-shadow:0 16px 50px rgba(0,0,0,0.25);}
+
+/* Image zone */
+.svc-img-zone{
+  width:100%;height:170px;
+  display:flex;align-items:center;justify-content:center;
+  background:linear-gradient(135deg,rgba(201,168,76,0.1),rgba(201,168,76,0.03));
+  font-size:5rem;
+  border-bottom:1px solid var(--border);
+  position:relative;overflow:hidden;
+  transition:background 0.4s;
+  flex-shrink:0;
+}
+.svc-card:hover .svc-img-zone{background:linear-gradient(135deg,rgba(201,168,76,0.18),rgba(201,168,76,0.06));}
+.svc-img-zone .svc-badge{
+  position:absolute;top:12px;right:12px;
+  background:var(--gold);color:#000;
+  font-size:0.55rem;font-weight:700;letter-spacing:1.5px;text-transform:uppercase;
+  padding:4px 10px;border-radius:20px;
+}
+
+/* Card body */
+.svc-body{padding:24px 22px 18px;flex:1;display:flex;flex-direction:column;}
+.svc-n{font-size:0.55rem;letter-spacing:4px;text-transform:uppercase;color:var(--gold);margin-bottom:8px;display:block;}
+.svc-card h3{font-family:'Playfair Display',serif;font-size:1.25rem;font-weight:700;margin-bottom:10px;transition:color 0.3s;color:var(--text);}
+.svc-card:hover h3{color:var(--gold2);}
+.svc-card p{font-size:0.81rem;color:var(--muted);line-height:1.8;margin-bottom:14px;flex:1;}
+.svc-tag{display:inline-block;font-size:0.6rem;letter-spacing:1.5px;text-transform:uppercase;color:var(--gold);border:1px solid var(--border2);border-radius:100px;padding:4px 12px;margin-bottom:16px;}
+
+/* Bouton commander sous chaque service */
+.svc-wa-btn{
+  display:flex;align-items:center;justify-content:center;gap:8px;
+  padding:12px 16px;
+  background:var(--green);
+  color:#fff;
+  font-size:0.7rem;font-weight:700;letter-spacing:1.5px;text-transform:uppercase;
+  border-radius:var(--radius);
+  border:none;cursor:pointer;
+  transition:all 0.3s;
+  text-decoration:none;
+  margin-top:auto;
+  -webkit-tap-highlight-color:transparent;
+  touch-action:manipulation;
+}
+.svc-wa-btn:hover{background:#1da851;transform:translateY(-1px);box-shadow:0 8px 24px rgba(37,211,102,0.3);}
+.svc-wa-btn:active{transform:scale(0.97);}
+
+/* ═══ NUMBERS ═══ */
+#numbers{position:relative;z-index:2;background:var(--bg2);border-top:1px solid var(--border);border-bottom:1px solid var(--border);}
+.numbers-grid{display:grid;grid-template-columns:repeat(4,1fr);}
+.num-cell{padding:55px 24px;text-align:center;border-right:1px solid var(--border);transition:background 0.3s;}
+.num-cell:last-child{border-right:none;}
+.num-cell:hover{background:rgba(201,168,76,0.04);}
+.num-big{font-family:'Playfair Display',serif;font-size:3rem;font-weight:900;color:var(--gold);display:block;line-height:1;margin-bottom:8px;}
+.num-lbl{font-size:0.6rem;letter-spacing:2.5px;text-transform:uppercase;color:var(--muted);}
+
+/* ═══ PROCESS ═══ */
+#process{background:linear-gradient(180deg,var(--bg1) 0%,var(--bg2) 100%);border-top:1px solid var(--border);}
+.process-steps{display:grid;grid-template-columns:repeat(4,1fr);gap:0;margin-top:56px;}
+.proc-step{padding:36px 24px 28px;text-align:center;}
+.proc-circle{width:78px;height:78px;border-radius:50%;border:1px solid var(--border2);display:flex;align-items:center;justify-content:center;margin:0 auto 20px;background:rgba(201,168,76,0.05);font-family:'Playfair Display',serif;font-size:1.5rem;font-weight:700;color:var(--gold);transition:all 0.4s;}
+.proc-step:hover .proc-circle{background:var(--gold);color:#000;box-shadow:0 10px 36px rgba(201,168,76,0.3);}
+.proc-step h4{font-family:'Playfair Display',serif;font-size:1.1rem;font-weight:700;margin-bottom:10px;}
+.proc-step p{font-size:0.78rem;color:var(--muted);line-height:1.7;}
+
+/* ═══ TESTIMONIALS ═══ */
+#testimonials{background:var(--bg2);border-top:1px solid var(--border);border-bottom:1px solid var(--border);}
+.testi-marquee{overflow:hidden;margin-top:56px;padding-bottom:16px;}
+.testi-track{display:flex;gap:16px;width:max-content;animation:scroll 32s linear infinite;}
+.testi-track:hover{animation-play-state:paused;}
+@keyframes scroll{0%{transform:translateX(0);}100%{transform:translateX(-50%);}}
+.tc{width:300px;flex-shrink:0;background:var(--card);border:1px solid var(--border);border-radius:8px;padding:26px;transition:border-color 0.35s,transform 0.35s;}
+.tc:hover{border-color:var(--gold);transform:translateY(-4px);}
+.tc-q{font-family:'Playfair Display',serif;font-size:2.5rem;color:var(--gold);line-height:0.4;margin-bottom:12px;display:block;}
+.tc-txt{font-size:0.8rem;color:var(--muted);line-height:1.8;margin-bottom:20px;}
+.tc-bot{display:flex;align-items:center;gap:12px;}
+.tc-av{width:42px;height:42px;border-radius:50%;flex-shrink:0;background:linear-gradient(135deg,var(--gold),#6b4e1a);display:flex;align-items:center;justify-content:center;font-family:'Playfair Display',serif;font-size:1rem;font-weight:700;color:#000;}
+.tc-name{font-size:0.83rem;font-weight:700;}
+.tc-loc{font-size:0.65rem;color:var(--dim);margin-top:2px;}
+.tc-stars{color:var(--gold);font-size:0.6rem;letter-spacing:2px;margin-top:2px;}
+
+/* ═══ PAYMENT ═══ */
+#payment{position:relative;z-index:2;background:var(--bg2);border-top:1px solid var(--border);padding:80px 24px;text-align:center;}
+.pay-wrap{max-width:680px;margin:0 auto;}
+.pay-cards{display:flex;gap:18px;justify-content:center;flex-wrap:wrap;margin-top:40px;}
+.pay-card{flex:1;min-width:170px;max-width:240px;border:1px solid var(--border);border-radius:8px;padding:28px 20px;background:var(--card);transition:all 0.35s;}
+.pay-card:hover{border-color:var(--gold);transform:translateY(-4px);}
+.pay-ico{font-size:2rem;margin-bottom:14px;display:block;}
+.pay-name{font-size:0.58rem;letter-spacing:2.5px;text-transform:uppercase;color:var(--muted);margin-bottom:8px;}
+.pay-num{font-family:'Playfair Display',serif;font-size:1.2rem;color:var(--gold2);}
+.pay-sub{font-size:0.68rem;color:var(--dim);margin-top:5px;}
+.pay-note{margin-top:26px;font-size:0.72rem;color:var(--muted);line-height:1.7;}
+
+/* ═══ CONTACT ═══ */
+#contact{background:linear-gradient(180deg,var(--bg2) 0%,var(--bg) 100%);}
+.contact-grid{display:grid;grid-template-columns:1fr 1.2fr;gap:60px;margin-top:56px;align-items:start;}
+.contact-cards{display:flex;flex-direction:column;gap:16px;}
+.cc{display:flex;gap:16px;align-items:flex-start;padding:20px;border:1px solid var(--border);border-radius:8px;background:var(--card);transition:border-color 0.3s;text-decoration:none;color:inherit;}
+.cc:hover{border-color:var(--gold);}
+.cc-ico{width:44px;height:44px;border-radius:50%;flex-shrink:0;border:1px solid var(--border2);display:flex;align-items:center;justify-content:center;font-size:1.1rem;}
+.cc-lbl{font-size:0.55rem;letter-spacing:3px;text-transform:uppercase;color:var(--gold);margin-bottom:4px;}
+.cc-val{font-size:0.88rem;}
+
+/* CTA CONTACT BUTTONS */
+.contact-cta-row{display:flex;gap:12px;flex-wrap:wrap;margin-top:8px;}
+.cta-wa-big{display:flex;align-items:center;justify-content:center;gap:10px;padding:16px 28px;background:var(--green);color:#fff;font-weight:700;font-size:0.75rem;letter-spacing:2px;text-transform:uppercase;border-radius:var(--radius);transition:all 0.3s;flex:1;min-width:140px;cursor:pointer;}
+.cta-wa-big:hover{background:#1da851;transform:translateY(-2px);}
+.cta-call-big{display:flex;align-items:center;justify-content:center;gap:10px;padding:16px 28px;border:1px solid var(--border2);color:var(--gold2);font-weight:700;font-size:0.75rem;letter-spacing:2px;text-transform:uppercase;border-radius:var(--radius);transition:all 0.3s;flex:1;min-width:140px;}
+.cta-call-big:hover{background:rgba(201,168,76,0.07);transform:translateY(-2px);}
+
+.form-box{background:var(--card);border:1px solid var(--border);border-radius:8px;padding:36px;}
+.fg{margin-bottom:16px;}
+.fl{display:block;font-size:0.58rem;letter-spacing:2.5px;text-transform:uppercase;color:var(--gold);margin-bottom:8px;font-weight:700;}
+.fi,.fta,.fs{width:100%;padding:13px 16px;background:rgba(201,168,76,0.03);border:1px solid var(--border);color:var(--text);font-family:'DM Sans',sans-serif;font-size:0.85rem;border-radius:var(--radius);outline:none;transition:all 0.3s;}
+.fi::placeholder,.fta::placeholder{color:var(--dim);}
+.fi:focus,.fta:focus,.fs:focus{border-color:var(--gold);}
+.fs{appearance:none;-webkit-appearance:none;cursor:pointer;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='7'%3E%3Cpath d='M1 1l5 5 5-5' stroke='%23c9a84c' stroke-width='1.5' fill='none' stroke-linecap='round'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 14px center;padding-right:40px;}
+.fs option{background:var(--card);color:var(--text);}
+.fta{resize:none;min-height:110px;}
+.form-row2{display:grid;grid-template-columns:1fr 1fr;gap:12px;}
+.btn-send{width:100%;padding:15px;background:var(--gold);color:#000;font-family:'DM Sans',sans-serif;font-weight:700;font-size:0.7rem;letter-spacing:2.5px;text-transform:uppercase;border:none;border-radius:var(--radius);transition:all 0.3s;cursor:pointer;}
+.btn-send:hover{box-shadow:0 10px 36px rgba(201,168,76,0.35);transform:translateY(-2px);}
+.form-ok{display:none;text-align:center;padding:36px 20px;}
+.form-ok-ico{font-size:2.8rem;margin-bottom:12px;display:block;}
+.form-ok h3{font-family:'Playfair Display',serif;font-size:1.5rem;color:var(--gold2);margin-bottom:8px;}
+.form-ok p{font-size:0.83rem;color:var(--muted);line-height:1.7;}
+
+/* ═══ MODAL ═══ */
+#modal{display:none;position:fixed;inset:0;z-index:8000;background:rgba(0,0,0,0.92);backdrop-filter:blur(16px);align-items:center;justify-content:center;opacity:0;transition:opacity 0.3s;}
+#modal.on{display:flex;opacity:1;}
+.modal-inner{background:var(--card);border:1px solid var(--border2);border-radius:10px;width:92%;max-width:480px;padding:40px;position:relative;max-height:92vh;overflow-y:auto;transform:scale(0.93);transition:transform 0.35s cubic-bezier(0.16,1,0.3,1);}
+#modal.on .modal-inner{transform:scale(1);}
+.modal-x{position:absolute;top:16px;right:18px;background:none;border:none;color:var(--gold);font-size:1.6rem;line-height:1;cursor:pointer;transition:transform 0.3s;}
+.modal-x:hover{transform:rotate(90deg);}
+.m-tag{font-size:0.56rem;letter-spacing:4px;text-transform:uppercase;color:var(--gold);margin-bottom:10px;}
+.m-title{font-family:'Playfair Display',serif;font-size:2rem;font-weight:700;margin-bottom:10px;}
+.m-price{display:inline-block;border:1px solid var(--border2);color:var(--gold2);font-size:0.66rem;letter-spacing:2px;text-transform:uppercase;padding:6px 16px;border-radius:var(--radius);margin-bottom:16px;}
+.m-desc{font-size:0.86rem;color:var(--muted);line-height:1.8;margin-bottom:26px;}
+.m-features{list-style:none;margin-bottom:24px;}
+.m-features li{padding:9px 0;border-bottom:1px solid var(--border);font-size:0.8rem;color:var(--muted);display:flex;align-items:center;gap:10px;}
+.m-features li::before{content:'✦';color:var(--gold);font-size:0.58rem;}
+.m-cta{display:block;background:var(--green);color:#fff;padding:15px;text-align:center;border-radius:var(--radius);font-weight:700;font-size:0.7rem;letter-spacing:2px;text-transform:uppercase;transition:all 0.3s;}
+.m-cta:hover{background:#1da851;transform:translateY(-2px);}
+
+/* ═══ WA FLOAT ═══ */
+#waFloat{position:fixed;bottom:28px;right:22px;z-index:600;display:flex;flex-direction:column;align-items:flex-end;gap:10px;}
+.wa-tip{background:var(--card);border:1px solid var(--border2);color:var(--text);border-radius:8px;padding:9px 14px;font-size:0.75rem;font-weight:600;white-space:nowrap;opacity:0;transform:translateX(10px);transition:all 0.3s;pointer-events:none;box-shadow:0 8px 24px rgba(0,0,0,0.35);}
+#waFloat:hover .wa-tip{opacity:1;transform:translateX(0);}
+.wa-fab{width:58px;height:58px;border-radius:50%;background:#25d366;display:flex;align-items:center;justify-content:center;box-shadow:0 6px 24px rgba(37,211,102,0.4);transition:all 0.3s;animation:waWobble 3.5s ease-in-out infinite;}
+.wa-fab:hover{transform:scale(1.1);box-shadow:0 10px 36px rgba(37,211,102,0.5);}
+@keyframes waWobble{0%,100%{transform:translateY(0);}50%{transform:translateY(-6px);}}
+.wa-fab svg{width:30px;height:30px;fill:#fff;}
+
+/* ═══ FOOTER ═══ */
+footer{position:relative;z-index:2;border-top:1px solid var(--border);padding:44px 40px 32px;}
+.footer-top{display:flex;align-items:flex-start;justify-content:space-between;gap:36px;flex-wrap:wrap;margin-bottom:36px;}
+.footer-logo{font-family:'Playfair Display',serif;font-size:1.3rem;letter-spacing:3px;color:var(--gold2);margin-bottom:10px;}
+.footer-logo span{color:var(--gold);}
+.footer-brand-wrap p{font-size:0.76rem;color:var(--muted);max-width:230px;line-height:1.7;}
+.footer-col h5{font-size:0.58rem;letter-spacing:3px;text-transform:uppercase;color:var(--gold);margin-bottom:14px;}
+.footer-col ul{list-style:none;}
+.footer-col ul li{margin-bottom:8px;}
+.footer-col ul li a{font-size:0.78rem;color:var(--muted);transition:color 0.3s;}
+.footer-col ul li a:hover{color:var(--gold2);}
+.footer-bottom{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:14px;border-top:1px solid var(--border);padding-top:24px;}
+.footer-copy{font-size:0.65rem;color:var(--dim);letter-spacing:1px;}
+.footer-socials{display:flex;gap:12px;}
+.fsoc{width:34px;height:34px;border:1px solid var(--border);border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:0.85rem;color:var(--muted);transition:all 0.3s;}
+.fsoc:hover{border-color:var(--gold);color:var(--gold);}
+
+/* Footer ONG */
+.footer-ong{
+  text-align:center;
+  padding:24px 20px;
+  border-top:1px solid var(--border);
+  margin-top:0;
+}
+.footer-ong-logo{
+  display:inline-flex;align-items:center;gap:12px;
+  margin-bottom:10px;
+}
+.ong-ai-badge{
+  width:48px;height:48px;border-radius:50%;
+  background:linear-gradient(135deg,var(--gold),#6b4e1a);
+  display:flex;align-items:center;justify-content:center;
+  font-size:1.4rem;font-weight:900;color:#000;
+  font-family:'Playfair Display',serif;
+  box-shadow:0 0 20px rgba(201,168,76,0.35);
+  flex-shrink:0;
+}
+.ong-name{font-family:'Playfair Display',serif;font-size:1.05rem;letter-spacing:3px;color:var(--gold2);}
+.ong-name span{color:var(--gold);}
+.footer-ong-sub{font-size:0.62rem;letter-spacing:2px;text-transform:uppercase;color:var(--dim);margin-bottom:6px;}
+.footer-ong-satisfied{
+  display:inline-flex;align-items:center;gap:8px;
+  background:rgba(201,168,76,0.1);border:1px solid var(--border2);
+  border-radius:100px;padding:6px 18px;
+  font-size:0.68rem;letter-spacing:2px;color:var(--gold2);font-weight:700;
+}
+
+/* ═══ RESPONSIVE ═══ */
+@media(max-width:1024px){
+  .svc-grid{grid-template-columns:repeat(2,1fr);}
+  .process-steps{grid-template-columns:repeat(2,1fr);}
+  .contact-grid{grid-template-columns:1fr;}
+  .numbers-grid{grid-template-columns:repeat(2,1fr);}
+}
+@media(max-width:768px){
+  #nav{padding:14px 18px;}
+  #nav.scrolled{padding:10px 18px;}
+  .nav-menu,.nav-wa{display:none;}
+  .hamburger{display:flex;}
+  .hero-kpis{flex-direction:column;border:1px solid var(--border);}
+  .hero-kpi{border-right:none;border-bottom:1px solid var(--border);}
+  .hero-kpi:last-child{border-bottom:none;}
+  .svc-grid{grid-template-columns:1fr;}
+  .process-steps{grid-template-columns:1fr;}
+  footer{padding:30px 18px;}
+  .footer-top{flex-direction:column;}
+  .footer-bottom{flex-direction:column;text-align:center;}
+  .form-row2{grid-template-columns:1fr;}
+  body{cursor:auto;}
+  .svc-img-zone{height:140px;font-size:4rem;}
+  #musicBar{padding:5px 10px;gap:6px;}
+  .mb-label{display:none;}
+  #volSlider{display:none;}
+  #volIcon{display:none;}
+}
+@media(max-width:480px){
+  .svc-grid{grid-template-columns:1fr;}
+  .pay-cards{flex-direction:column;align-items:center;}
+  .contact-cta-row{flex-direction:column;}
+}
+</style>
+</head>
+<body>
+
+<!-- AUDIO -->
+<audio id="bgMusic" loop preload="auto">
+  <source src="https://files.catbox.moe/4o7cu9.mp3" type="audio/mpeg">
+</audio>
+
+<!-- LOADER -->
+<div id="loader">
+  <div class="loader-logo">Shepha<span> Shop</span></div>
+  <div class="loader-bar-wrap"><div class="loader-bar"></div></div>
+  <div class="loader-pct">Chargement en cours…</div>
+</div>
+
+<!-- LUFFY BG -->
+<div id="luffyBg"></div>
+<div id="noise"></div>
+
+<!-- NAVBAR -->
+<nav id="nav">
+  <div class="nav-brand">Shepha<span> Shop</span></div>
+  <ul class="nav-menu">
+    <li><a href="#services">Services</a></li>
+    <li><a href="#process">Comment ça marche</a></li>
+    <li><a href="#testimonials">Avis</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+  <div class="nav-right">
+    <div id="musicBar">
+      <span class="mb-label">🎵 Radio</span>
+      <button id="musicToggle" aria-label="Play/Pause musique">▶</button>
+      <input type="range" id="volSlider" min="0" max="1" step="0.05" value="0.5">
+      <span id="volIcon">🔊</span>
+    </div>
+    <button id="themeToggle" aria-label="Changer le thème">☀️ Clair</button>
+    <a href="https://wa.me/2250504003494" class="nav-wa">💬 WhatsApp</a>
+  </div>
+  <button class="hamburger" id="ham" aria-label="Menu"><span></span><span></span><span></span></button>
+</nav>
+
+<!-- MOBILE MENU -->
+<div class="mobile-menu" id="mobileMenu">
+  <button class="mob-close" onclick="closeMobile()" aria-label="Fermer">✕</button>
+  <a href="#services" onclick="closeMobile()">Services</a>
+  <a href="#process" onclick="closeMobile()">Comment ça marche</a>
+  <a href="#testimonials" onclick="closeMobile()">Avis</a>
+  <a href="#contact" onclick="closeMobile()">Contact</a>
+  <a href="https://wa.me/2250504003494" onclick="closeMobile()">💬 WhatsApp</a>
+  <button id="themeToggleMob" style="background:none;border:1px solid var(--border2);color:var(--gold2);padding:10px 24px;border-radius:50px;font-size:0.9rem;cursor:pointer;">☀️ Thème clair</button>
+</div>
+
+<!-- HERO -->
+<section id="hero">
+  <div class="blob blob-1"></div>
+  <div class="blob blob-2"></div>
+
+  <div class="hero-badge"><span class="hero-badge-dot"></span>Services Digitaux · Côte d'Ivoire</div>
+
+  <div class="hero-photo-wrap">
+    <div class="hero-photo-ring">
+      <div class="hero-logo-txt">S</div>
+    </div>
+    <span class="hero-status">✦ Disponible</span>
+  </div>
+
+  <p class="hero-eyebrow">Shepha Shop · Côte d'Ivoire</p>
+  <h1 class="hero-h1">
+    <span class="line1">Shepha</span>
+    <span class="line2">Digital</span>
+    <span class="line3">Shop</span>
+  </h1>
+  <p class="hero-desc">Data mobile, VPN, Sites Web, Applications Premium, Formations — tout ce dont vous avez besoin pour réussir dans le digital, livré rapidement et au meilleur prix.</p>
+  <div class="hero-btns">
+    <a href="#services" class="btn-gold">Voir les services</a>
+    <a href="https://wa.me/2250504003494" class="btn-ghost">💬 Commander</a>
+  </div>
+
+  <div class="hero-kpis">
+    <div class="hero-kpi"><span class="kpi-num" data-t="50">0</span><span class="kpi-lbl">Clients satisfaits</span></div>
+    <div class="hero-kpi"><span class="kpi-num" data-t="10">0</span><span class="kpi-lbl">Services offerts</span></div>
+    <div class="hero-kpi"><span class="kpi-num" data-t="48">0</span><span class="kpi-lbl">h Livraison max</span></div>
+    <div class="hero-kpi"><span class="kpi-num" data-t="100">0</span><span class="kpi-lbl">% Satisfaction</span></div>
+  </div>
+</section>
+
+<!-- TICKER -->
+<div id="ticker">
+  <div class="ticker-inner" id="tickerInner"></div>
+</div>
+
+<!-- COUNTDOWN -->
+<div id="countdown">
+  <div class="cd-badge"><span class="cd-fire">🔥</span> Offre limitée</div>
+  <div class="cd-units">
+    <div class="cd-box"><span class="cd-n" id="cdH">00</span><span class="cd-l">Heure</span></div>
+    <span class="cd-colon">:</span>
+    <div class="cd-box"><span class="cd-n" id="cdM">00</span><span class="cd-l">Min</span></div>
+    <span class="cd-colon">:</span>
+    <div class="cd-box"><span class="cd-n" id="cdS">00</span><span class="cd-l">Sec</span></div>
+  </div>
+  <span class="cd-text">Prix spéciaux disponibles pour <strong>une durée limitée</strong></span>
+</div>
+
+<!-- LIVE BAR -->
+<div id="livebar">
+  <div class="lb-item"><span class="lb-dot"></span>Visiteurs aujourd'hui&ensp;<span class="lb-val" id="visCount">—</span></div>
+  <div class="lb-item">⚡ Livraison&ensp;<span class="lb-val">Rapide</span></div>
+  <div class="lb-item">📞 Joignable&ensp;<span class="lb-val">7j/7</span></div>
+  <div class="lb-item">🔒 Satisfaction&ensp;<span class="lb-val">100% garantie</span></div>
+</div>
+
+<!-- SERVICES -->
+<section id="services">
+  <div class="sec">
+    <div class="rv">
+      <p class="sec-label">Ce que nous offrons</p>
+      <h2 class="sec-h2">Menu <em>Shepha</em> Shop</h2>
+      <p class="sec-p">Plusieurs offres et formations disponibles. Que vous soyez débutant ou professionnel, nous avons la solution pour vous en Côte d'Ivoire.</p>
+      <div class="svc-search-wrap">
+        <input class="svc-search" id="svcSearch" type="text" placeholder="Rechercher un service…" oninput="filterSvc()">
+        <span class="svc-search-ico">⌕</span>
+      </div>
+    </div>
+    <div class="svc-grid" id="svcGrid">
+
+      <!-- Service 1 — CapCut Pro -->
+      <div class="svc-card rv" data-svc>
+        <div class="svc-img-zone">
+          🎬
+          <span class="svc-badge">Officiel</span>
+        </div>
+        <div class="svc-body">
+          <span class="svc-n">Service 01</span>
+          <h3>CapCut Pro — Abonnement</h3>
+          <p>Abonnement <strong>Officiel &amp; Garanti 100%</strong> ✅<br>
+          Fonctionne sur iPhone · Android · PC · Mac<br>
+          🔹 Export 4K 📽️ · Sans filigrane 🚫<br>
+          🔹 Effets premium 🎨 · Outils IA 🤖<br><br>
+          <em>Compte Personnel :</em><br>
+          1 Mois → <strong>3.150 FCFA</strong> · 2 Mois → <strong>4.150 FCFA</strong><br>
+          3 Mois → <strong>6.150 FCFA</strong> · 6 Mois → <strong>9.150 FCFA</strong><br>
+          <strong>12 Mois → 15.000 FCFA</strong> 🔥</p>
+          <span class="svc-tag">Dès 3.150 FCFA</span>
+          <a href="https://wa.me/2250504003494?text=Bonjour%20Shepha%20Shop%20!%20Je%20veux%20l%27abonnement%20CapCut%20Pro" class="svc-wa-btn">💬 Commander sur WhatsApp</a>
+        </div>
+      </div>
+      <!-- Service 2 — Canva Pro -->
+      <div class="svc-card rv" data-svc style="transition-delay:.06s">
+        <div class="svc-img-zone">
+          🎨
+          <span class="svc-badge">À Vie</span>
+        </div>
+        <div class="svc-body">
+          <span class="svc-n">Service 02</span>
+          <h3>Canva Pro — À Vie</h3>
+          <p>Accès <strong>Canva Pro à vie</strong> pour créer des designs professionnels :<br>
+          🔹 Milliers de templates premium<br>
+          🔹 Suppression de fond auto<br>
+          🔹 Téléchargement sans filigrane<br>
+          🔹 Accès illimité à tous les outils<br><br>
+          <strong>Prix unique : 3.000 FCFA</strong> 🔥</p>
+          <span class="svc-tag">3.000 FCFA — À vie</span>
+          <a href="https://wa.me/2250504003494?text=Bonjour%20Shepha%20Shop%20!%20Je%20veux%20Canva%20Pro%20%C3%A0%20vie%20%C3%A0%203000F" class="svc-wa-btn">💬 Commander sur WhatsApp</a>
+        </div>
+      </div>
+      <!-- Service 3 — Montage Vidéo -->
+      <div class="svc-card rv" data-svc style="transition-delay:.12s">
+        <div class="svc-img-zone">
+          🎥
+          <span class="svc-badge">Pro</span>
+        </div>
+        <div class="svc-body">
+          <span class="svc-n">Service 03</span>
+          <h3>Montage Vidéo Professionnel</h3>
+          <p>Confiez-nous vos vidéos pour un rendu professionnel :<br>
+          🔹 Montage soigné et dynamique<br>
+          🔹 Effets, transitions, sous-titres<br>
+          🔹 <strong>1 vidéo → 4.000 FCFA</strong><br>
+          🔹 Tarif discutable selon le nombre de vidéos<br><br>
+          <em>Disponible pour reels, publicités, vlogs…</em></p>
+          <span class="svc-tag">Dès 4.000 FCFA</span>
+          <a href="https://wa.me/2250504003494?text=Bonjour%20Shepha%20Shop%20!%20Je%20veux%20un%20montage%20vid%C3%A9o%20professionnel" class="svc-wa-btn">💬 Commander sur WhatsApp</a>
+        </div>
+      </div>
+      <!-- Service 4 — MTN Data -->
+      <div class="svc-card rv" data-svc style="transition-delay:.06s">
+        <div class="svc-img-zone">
+          📶
+          <span class="svc-badge">Populaire</span>
+        </div>
+        <div class="svc-body">
+          <span class="svc-n">Service 04</span>
+          <h3>Connexion MTN Data à fond</h3>
+          <p>Accédez à Internet à tarif réduit :<br>
+          🔹 10 GO → <strong>1.500 FCFA</strong><br>
+          🔹 13 GO → <strong>2.000 FCFA</strong><br>
+          🔹 15 GO → <strong>2.500 FCFA</strong><br>
+          Valable 1 mois. Naviguer à volonté.<br>
+          <em>Formation revendeur : 12.000 FCFA</em></p>
+          <span class="svc-tag">Dès 1.500 FCFA</span>
+          <a href="https://wa.me/2250504003494?text=Bonjour%20Shepha%20Shop%20!%20Je%20veux%20commander%20:%20MTN%20Data%20à%20fond" class="svc-wa-btn">💬 Commander sur WhatsApp</a>
+        </div>
+      </div>
+      <!-- Service 5 — Site Web -->
+      <div class="svc-card rv" data-svc style="transition-delay:.12s">
+        <div class="svc-img-zone">
+          💻
+        </div>
+        <div class="svc-body">
+          <span class="svc-n">Service 05</span>
+          <h3>Création de Site Web</h3>
+          <p>Boostez vos ventes avec un site professionnel :<br>
+          🔹 Site de vente en ligne<br>
+          🔹 Site pour travailler en ligne<br>
+          Livraison rapide, résultat garanti.</p>
+          <span class="svc-tag">Sur devis</span>
+          <a href="https://wa.me/2250504003494?text=Bonjour%20Shepha%20Shop%20!%20Je%20veux%20commander%20:%20Cr%C3%A9ation%20de%20Site%20Web" class="svc-wa-btn">💬 Commander sur WhatsApp</a>
+        </div>
+      </div>
+      <!-- Service 6 — VPN -->
+      <div class="svc-card rv" data-svc style="transition-delay:.18s">
+        <div class="svc-img-zone">
+          🔐
+        </div>
+        <div class="svc-body">
+          <span class="svc-n">Service 06</span>
+          <h3>Connexion VPN Internet</h3>
+          <p>Internet illimité via VPN :<br>
+          🔹 MTN, Moov, Orange<br>
+          🔹 Dark Tunnel, ZipVPN<br>
+          🔹 <strong>500 FCFA</strong> valable 5 jours illimité<br>
+          <em>Formation revendeur : 10.000 FCFA</em></p>
+          <span class="svc-tag">500 FCFA / 5 jours</span>
+          <a href="https://wa.me/2250504003494?text=Bonjour%20Shepha%20Shop%20!%20Je%20veux%20commander%20:%20VPN%20Internet%20500F" class="svc-wa-btn">💬 Commander sur WhatsApp</a>
+        </div>
+      </div>
+      <!-- Service 7 — Réseaux Sociaux -->
+      <div class="svc-card rv" data-svc style="transition-delay:.06s">
+        <div class="svc-img-zone">
+          🎓
+        </div>
+        <div class="svc-body">
+          <span class="svc-n">Service 07</span>
+          <h3>Formation Réseaux Sociaux</h3>
+          <p>Maîtrisez les plateformes :<br>
+          🔹 Facebook<br>
+          🔹 TikTok<br>
+          🔹 Google<br>
+          Techniques avancées pour développer votre activité.<br>
+          <em>Formation : 5.000 FCFA</em></p>
+          <span class="svc-tag">5.000 FCFA</span>
+          <a href="https://wa.me/2250504003494?text=Bonjour%20Shepha%20Shop%20!%20Je%20veux%20la%20formation%20:%20R%C3%A9seaux%20Sociaux%205000F" class="svc-wa-btn">💬 Commander sur WhatsApp</a>
+        </div>
+      </div>
+      <!-- Service 8 — Logo -->
+      <div class="svc-card rv" data-svc style="transition-delay:.12s">
+        <div class="svc-img-zone">
+          ✏️
+        </div>
+        <div class="svc-body">
+          <span class="svc-n">Service 08</span>
+          <h3>Création de Logo Pro</h3>
+          <p>Un logo professionnel qui reflète votre identité et inspire confiance :<br>
+          🔹 Design 100% personnalisé<br>
+          🔹 Fichiers HD tous formats<br>
+          🔹 Révisions incluses</p>
+          <span class="svc-tag">Sur devis</span>
+          <a href="https://wa.me/2250504003494?text=Bonjour%20Shepha%20Shop%20!%20Je%20veux%20commander%20:%20Cr%C3%A9ation%20de%20Logo" class="svc-wa-btn">💬 Commander sur WhatsApp</a>
+        </div>
+      </div>
+      <!-- Service 9 — Pass Orange -->
+      <div class="svc-card rv" data-svc style="transition-delay:.18s">
+        <div class="svc-img-zone">
+          🟠
+          <span class="svc-badge">3 Mois</span>
+        </div>
+        <div class="svc-body">
+          <span class="svc-n">Service 09</span>
+          <h3>Pass Internet Orange</h3>
+          <p>Forfaits haute capacité sur puce :<br>
+          🔹 50 GO → <strong>12.000 FCFA</strong><br>
+          🔹 100 GO → <strong>20.000 FCFA</strong><br>
+          🔹 200 GO → <strong>30.000 FCFA</strong><br>
+          Le tout valable <strong>3 mois</strong> directement sur la puce.</p>
+          <span class="svc-tag">Dès 12.000 FCFA</span>
+          <a href="https://wa.me/2250504003494?text=Bonjour%20Shepha%20Shop%20!%20Je%20veux%20commander%20:%20Pass%20Orange%203%20mois" class="svc-wa-btn">💬 Commander sur WhatsApp</a>
+        </div>
+      </div>
+      <!-- Service 10 — Formation CapCut -->
+      <div class="svc-card rv" data-svc style="transition-delay:.06s">
+        <div class="svc-img-zone">
+          🎓
+          <span class="svc-badge">Formation</span>
+        </div>
+        <div class="svc-body">
+          <span class="svc-n">Service 10</span>
+          <h3>Formation CapCut Pro</h3>
+          <p>Apprenez à utiliser CapCut comme un <strong>vrai pro</strong> 😱✅<br>
+          🔹 Formation complète envoyée directement<br>
+          🔹 Techniques avancées de montage<br>
+          🔹 Effets, transitions, IA intégrée<br>
+          🔹 Valable sur iPhone · Android · PC · Mac<br><br>
+          <em>Formation progressive pour débutants et avancés</em></p>
+          <span class="svc-tag">Formation CapCut</span>
+          <a href="https://wa.me/2250504003494?text=Bonjour%20Shepha%20Shop%20!%20Je%20veux%20la%20Formation%20CapCut%20Pro" class="svc-wa-btn">💬 Commander sur WhatsApp</a>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<div id="numbers">
+  <div class="numbers-grid">
+    <div class="num-cell rv"><span class="num-big" data-t="50">0</span><span class="num-lbl">Clients satisfaits</span></div>
+    <div class="num-cell rv" style="transition-delay:.1s"><span class="num-big" data-t="10">0</span><span class="num-lbl">Services disponibles</span></div>
+    <div class="num-cell rv" style="transition-delay:.2s"><span class="num-big" data-t="100">0</span><span class="num-lbl">% Satisfaction</span></div>
+    <div class="num-cell rv" style="transition-delay:.3s"><span class="num-big" data-t="48">0</span><span class="num-lbl">h Livraison max</span></div>
+  </div>
+</div>
+
+<!-- PROCESS -->
+<section id="process">
+  <div class="sec">
+    <div class="rv" style="text-align:center;max-width:580px;margin:0 auto;">
+      <p class="sec-label" style="justify-content:center">Comment commander</p>
+      <h2 class="sec-h2" style="text-align:center">Notre <em>processus</em></h2>
+      <p class="sec-p" style="margin:0 auto;">En quelques étapes simples, recevez votre service rapidement et en toute confiance.</p>
+    </div>
+    <div class="process-steps">
+      <div class="proc-step rv"><div class="proc-circle">01</div><h4>Choisissez</h4><p>Parcourez nos services et sélectionnez celui qui correspond à vos besoins.</p></div>
+      <div class="proc-step rv" style="transition-delay:.1s"><div class="proc-circle">02</div><h4>Contactez</h4><p>Envoyez-nous un message WhatsApp. Notre équipe répond rapidement.</p></div>
+      <div class="proc-step rv" style="transition-delay:.2s"><div class="proc-circle">03</div><h4>Payez</h4><p>Réglez via MTN Money ou Wave en toute sécurité.</p></div>
+      <div class="proc-step rv" style="transition-delay:.3s"><div class="proc-circle">04</div><h4>Recevez</h4><p>Votre service est activé ou livré en moins de 48 heures.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- TESTIMONIALS -->
+<section id="testimonials">
+  <div class="sec" style="padding-bottom:0;">
+    <div class="rv" style="text-align:center;max-width:580px;margin:0 auto;">
+      <p class="sec-label" style="justify-content:center">Ce qu'ils disent</p>
+      <h2 class="sec-h2" style="text-align:center">Avis <em>clients</em></h2>
+    </div>
+  </div>
+  <div class="testi-marquee">
+    <div class="testi-track" id="testiTrack"></div>
+  </div>
+  <div style="height:56px;"></div>
+</section>
+
+<!-- PAYMENT -->
+<section id="payment">
+  <div class="pay-wrap rv">
+    <p class="sec-label" style="justify-content:center">Moyens de paiement</p>
+    <h2 class="sec-h2" style="text-align:center;">Paiement <em>sécurisé</em></h2>
+    <p style="font-size:0.88rem;color:var(--muted);margin-top:10px;">Réglez simplement via Mobile Money. Envoyez votre paiement puis confirmez sur WhatsApp.</p>
+    <div class="pay-cards">
+      <div class="pay-card rv"><span class="pay-ico">🟡</span><div class="pay-name">MTN Mobile Money</div><div class="pay-num">05 04 00 34 94</div><div class="pay-sub">Transfert instantané</div></div>
+      <div class="pay-card rv" style="transition-delay:.1s"><span class="pay-ico">🔵</span><div class="pay-name">Wave</div><div class="pay-num">05 04 00 34 94</div><div class="pay-sub">Transfert instantané</div></div>
+    </div>
+    <p class="pay-note">Après votre paiement, envoyez la capture d'écran sur WhatsApp au <strong style="color:var(--gold2)">+225 05 04 00 34 94</strong> pour confirmation et activation immédiate.</p>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact">
+  <div class="sec">
+    <div class="rv">
+      <p class="sec-label">Nous joindre</p>
+      <h2 class="sec-h2">Contactez-<em>nous</em></h2>
+      <p class="sec-p">Un doute ? Une question ? Écrivez-nous, nous répondons 7j/7.</p>
+    </div>
+    <div class="contact-grid">
+      <div class="contact-cards">
+        <a href="https://wa.me/2250504003494" class="cc">
+          <div class="cc-ico">💬</div>
+          <div><div class="cc-lbl">WhatsApp</div><div class="cc-val">+225 05 04 00 34 94</div></div>
+        </a>
+        <a href="tel:+2250504003494" class="cc">
+          <div class="cc-ico">📞</div>
+          <div><div class="cc-lbl">Appel direct</div><div class="cc-val">+225 05 04 00 34 94</div></div>
+        </a>
+        <a href="mailto:shephashop@gmail.com" class="cc">
+          <div class="cc-ico">📧</div>
+          <div><div class="cc-lbl">Email</div><div class="cc-val">shephashop@gmail.com</div></div>
+        </a>
+        <div class="cc">
+          <div class="cc-ico">🕐</div>
+          <div><div class="cc-lbl">Disponibilité</div><div class="cc-val">7 jours sur 7 · Réponse rapide</div></div>
+        </div>
+        <!-- Gros boutons contact -->
+        <div class="contact-cta-row">
+          <a href="https://wa.me/2250504003494?text=Bonjour%20Shepha%20Shop%20!" class="cta-wa-big">💬 WhatsApp</a>
+          <a href="tel:+2250504003494" class="cta-call-big">📞 Appeler</a>
+        </div>
+      </div>
+      <div class="form-box rv-r">
+        <div id="formOk" class="form-ok">
+          <span class="form-ok-ico">✅</span>
+          <h3>Message envoyé !</h3>
+          <p>Vous allez être redirigé vers WhatsApp. Nous répondons dans les plus brefs délais.</p>
+        </div>
+        <form id="contactForm" onsubmit="sendForm(event)">
+          <div class="form-row2">
+            <div class="fg"><label class="fl">Prénom</label><input class="fi" type="text" placeholder="Votre prénom" required></div>
+            <div class="fg"><label class="fl">Nom</label><input class="fi" type="text" placeholder="Votre nom" required></div>
+          </div>
+          <div class="fg"><label class="fl">Téléphone</label><input class="fi" type="tel" placeholder="+225 XXXXXXXXXX" required></div>
+          <div class="fg">
+            <label class="fl">Service souhaité</label>
+            <select class="fs" required>
+              <option value="" disabled selected>Sélectionner un service…</option>
+              <option>MTN Data à fond</option>
+              <option>Création de Site Web</option>
+              <option>VPN Internet</option>
+              <option>Applications Premium</option>
+              <option>Formation Réseaux Sociaux</option>
+              <option>Création de Logo</option>
+              <option>Pass Internet Orange</option>
+              <option>Autre</option>
+            </select>
+          </div>
+          <div class="fg"><label class="fl">Message</label><textarea class="fta" placeholder="Décrivez votre besoin…" required></textarea></div>
+          <button type="submit" class="btn-send">Envoyer sur WhatsApp →</button>
+        </form>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-top">
+    <div class="footer-brand-wrap">
+      <div class="footer-logo">Shepha<span> Shop</span></div>
+      <p>Services digitaux d'élite en Côte d'Ivoire. Data, VPN, Sites Web, Apps Premium et Formations à votre portée.</p>
+    </div>
+    <div class="footer-col">
+      <h5>Services</h5>
+      <ul>
+        <li><a href="#services">MTN Data</a></li>
+        <li><a href="#services">VPN Internet</a></li>
+        <li><a href="#services">Sites Web</a></li>
+        <li><a href="#services">Apps Premium</a></li>
+        <li><a href="#services">Pass Orange</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h5>Navigation</h5>
+      <ul>
+        <li><a href="#process">Comment commander</a></li>
+        <li><a href="#testimonials">Avis clients</a></li>
+        <li><a href="#payment">Paiement</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h5>Contact</h5>
+      <ul>
+        <li><a href="https://wa.me/2250504003494">💬 WhatsApp</a></li>
+        <li><a href="tel:+2250504003494">📞 +225 05 04 00 34 94</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <span class="footer-copy">© 2025 Shepha Shop — ONG Shepha Shop · Côte d'Ivoire · Tous droits réservés</span>
+    <div class="footer-socials">
+      <a href="https://wa.me/2250504003494" class="fsoc">💬</a>
+      <a href="tel:+2250504003494" class="fsoc">📞</a>
+    </div>
+  </div>
+
+  <!-- ONG SIGNATURE -->
+  <div class="footer-ong">
+    <div class="footer-ong-logo">
+      <div class="ong-ai-badge">🤖</div>
+      <div>
+        <div class="ong-name">ONG Shepha<span> Shop</span></div>
+        <div class="footer-ong-sub">Grillé par l'ONG Shepha Shop · Powered by AI</div>
+      </div>
+    </div>
+    <div>
+      <div class="footer-ong-satisfied">⭐ Plus de 50 utilisateurs satisfaits</div>
+    </div>
+  </div>
+</footer>
+
+<!-- WA FLOAT -->
+<div id="waFloat">
+  <span class="wa-tip">Commander maintenant</span>
+  <a href="https://wa.me/2250504003494" class="wa-fab" aria-label="WhatsApp">
+    <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z"/><path d="M12 0C5.373 0 0 5.373 0 12c0 2.123.554 4.116 1.527 5.847L0 24l6.335-1.502A11.954 11.954 0 0012 24c6.627 0 12-5.373 12-12S18.627 0 12 0zm0 21.818a9.818 9.818 0 01-5.013-1.374l-.36-.214-3.732.885.927-3.648-.235-.374A9.818 9.818 0 1112 21.818z"/></svg>
+  </a>
+</div>
+
+<!-- MODAL -->
+<div id="modal">
+  <div class="modal-inner">
+    <button class="modal-x" onclick="closeModal()" aria-label="Fermer">×</button>
+    <div class="m-tag">Shepha Shop · Service</div>
+    <h2 class="m-title" id="mTitle"></h2>
+    <div class="m-price" id="mPrice"></div>
+    <p class="m-desc" id="mDesc"></p>
+    <ul class="m-features" id="mFeatures"></ul>
+    <a class="m-cta" id="mCta" href="#">💬 Commander sur WhatsApp →</a>
+  </div>
+</div>
+
+<script>
+/* ── LOADER & MUSIQUE AUTO ── */
+window.addEventListener('load', () => {
+  setTimeout(() => document.getElementById('loader').classList.add('done'), 2400);
+  setTimeout(() => document.getElementById('musicBar').classList.add('vis'), 3000);
+
+  const music = document.getElementById('bgMusic');
+  music.volume = 0.5;
+
+  const tryPlay = () => {
+    music.play().then(() => {
+      document.getElementById('musicToggle').textContent = '⏸';
+    }).catch(() => {
+      document.getElementById('musicToggle').textContent = '▶';
+    });
+  };
+  setTimeout(tryPlay, 2600);
+
+  const onFirstTouch = () => {
+    if (music.paused) {
+      music.play().then(() => {
+        document.getElementById('musicToggle').textContent = '⏸';
+      }).catch(() => {});
+    }
+    document.removeEventListener('touchstart', onFirstTouch);
+    document.removeEventListener('click', onFirstTouch);
+  };
+  document.addEventListener('touchstart', onFirstTouch, { once: true });
+  document.addEventListener('click', onFirstTouch, { once: true });
+});
+
+/* ── MUSIC TOGGLE ── */
+const music = document.getElementById('bgMusic');
+const toggleBtn = document.getElementById('musicToggle');
+const volSlider = document.getElementById('volSlider');
+const volIcon = document.getElementById('volIcon');
+
+toggleBtn.addEventListener('click', (e) => {
+  e.stopPropagation();
+  if (music.paused) {
+    music.play().catch(() => {});
+    toggleBtn.textContent = '⏸';
+  } else {
+    music.pause();
+    toggleBtn.textContent = '▶';
+  }
+});
+
+volSlider.addEventListener('input', () => {
+  music.volume = parseFloat(volSlider.value);
+  volIcon.textContent = volSlider.value == 0 ? '🔇' : volSlider.value < 0.5 ? '🔉' : '🔊';
+});
+
+/* ── THEME TOGGLE ── */
+function applyTheme(theme) {
+  document.documentElement.setAttribute('data-theme', theme);
+  const isDark = theme === 'dark';
+  const label = isDark ? '☀️ Clair' : '🌙 Sombre';
+  document.getElementById('themeToggle').textContent = label;
+  const mob = document.getElementById('themeToggleMob');
+  if (mob) mob.textContent = isDark ? '☀️ Thème clair' : '🌙 Thème sombre';
+  localStorage.setItem('fb_theme', theme);
+}
+
+document.getElementById('themeToggle').addEventListener('click', () => {
+  const current = document.documentElement.getAttribute('data-theme');
+  applyTheme(current === 'dark' ? 'light' : 'dark');
+});
+document.getElementById('themeToggleMob').addEventListener('click', () => {
+  const current = document.documentElement.getAttribute('data-theme');
+  applyTheme(current === 'dark' ? 'light' : 'dark');
+});
+
+const savedTheme = localStorage.getItem('fb_theme') || 'dark';
+applyTheme(savedTheme);
+
+/* ── NAVBAR SCROLL ── */
+window.addEventListener('scroll', () => {
+  document.getElementById('nav').classList.toggle('scrolled', scrollY > 50);
+});
+
+/* ── MOBILE MENU ── */
+document.getElementById('ham').addEventListener('click', () => {
+  document.getElementById('mobileMenu').classList.toggle('open');
+});
+function closeMobile() { document.getElementById('mobileMenu').classList.remove('open'); }
+
+/* ── COUNTERS ── */
+function animCount(el) {
+  const target = +el.dataset.t;
+  let c = 0;
+  const dur = 1800, step = 16, inc = target / (dur / step);
+  const t = setInterval(() => {
+    c = Math.min(c + inc, target);
+    const v = Math.floor(c);
+    const suf = target === 100 ? '%' : target === 48 ? 'h' : '+';
+    el.textContent = v + (c >= target ? suf : '');
+    if (c >= target) { el.textContent = target + suf; clearInterval(t); }
+  }, step);
+}
+const cObs = new IntersectionObserver(entries => {
+  entries.forEach(e => { if (e.isIntersecting) { animCount(e.target); cObs.unobserve(e.target); } });
+}, { threshold: 0.5 });
+document.querySelectorAll('[data-t]').forEach(el => cObs.observe(el));
+
+/* ── VISITOR COUNTER ── */
+(function () {
+  try {
+    const key = 'fb_v_' + new Date().toDateString();
+    if (!localStorage.getItem(key + '_b')) localStorage.setItem(key + '_b', 30 + Math.floor(Math.random() * 40));
+    const base = +localStorage.getItem(key + '_b');
+    const prev = +(localStorage.getItem(key) || 0);
+    localStorage.setItem(key, prev + 1);
+    const target = base + prev + 1;
+    const el = document.getElementById('visCount');
+    let c = 0;
+    const fn = () => { c += Math.max(1, Math.floor((target - c) / 5)); el.textContent = c >= target ? target : c; if (c < target) requestAnimationFrame(fn); };
+    requestAnimationFrame(fn);
+  } catch (e) {}
+})();
+
+/* ── COUNTDOWN ── */
+(function () {
+  try {
+    const key = 'fb_cd';
+    let end = +localStorage.getItem(key) || 0;
+    if (!end || end < Date.now()) { end = Date.now() + 1000 * 60 * (60 * 11 + Math.floor(Math.random() * 120)); localStorage.setItem(key, end); }
+    const pad = n => String(n).padStart(2, '0');
+    const run = () => {
+      const d = Math.max(0, end - Date.now());
+      document.getElementById('cdH').textContent = pad(Math.floor(d / 3600000));
+      document.getElementById('cdM').textContent = pad(Math.floor(d % 3600000 / 60000));
+      document.getElementById('cdS').textContent = pad(Math.floor(d % 60000 / 1000));
+    };
+    run(); setInterval(run, 1000);
+  } catch (e) {}
+})();
+
+/* ── TICKER ── */
+(function () {
+  const items = ['CapCut Pro', 'Canva Pro', 'Montage Vidéo', 'MTN Data', 'VPN Internet', 'Site Web', 'Apps Premium', 'Formation', 'Logo Pro', 'Pass Orange', "Côte d'Ivoire", 'Livraison 48h', '100% Garanti'];
+  const str = items.map(i => `<span class="ticker-item"><span class="ticker-dot"></span>${i}</span>`).join('');
+  document.getElementById('tickerInner').innerHTML = str + str;
+})();
+
+/* ── TESTIMONIALS ── */
+const testis = [
+  { n: 'Konan A.', c: 'Abidjan', t: "Shepha Shop m'a fourni un forfait MTN 15 GO à un prix incroyable. Activation immédiate, service au top. Je recommande à tous mes amis.", s: 5 },
+  { n: 'Bamba S.', c: 'Bouaké', t: "Le VPN fonctionne parfaitement sur mon réseau Orange. 500 FCFA pour 5 jours illimités, c'est imbattable. Shepha Shop est fiable et rapide.", s: 5 },
+  { n: 'Fatou D.', c: 'Yamoussoukro', t: 'Mon site web a été livré en moins de 48 heures. Professionnel et bien fait. Je reçois déjà des commandes grâce à ma boutique en ligne.', s: 5 },
+  { n: 'Yao K.', c: 'San-Pédro', t: "ChatGPT à 2000 FCFA, c'est vraiment un excellent rapport qualité-prix. Shepha Shop m'a tout expliqué, même comment l'utiliser pour mon business.", s: 5 },
+  { n: 'Aminata C.', c: 'Daloa', t: "La formation réseaux sociaux m'a permis de faire exploser ma page Facebook. En un mois j'ai multiplié mes ventes par 3. Merci Shepha Shop !", s: 5 },
+  { n: 'Seydou T.', c: 'Korhogo', t: 'Le Pass Orange 100 GO valable 3 mois est parfait pour mon entreprise. Prix compétitif et service fiable. Je renouvelle à chaque fois.', s: 5 },
+  { n: 'Mariam O.', c: 'Abidjan Cocody', t: 'Service impeccable et réponse WhatsApp très rapide. Mon logo a été livré exactement comme je le voulais. Shepha Shop mérite 5 étoiles.', s: 5 },
+];
+const track = document.getElementById('testiTrack');
+track.innerHTML = [...testis, ...testis].map(t => `
+<div class="tc">
+  <span class="tc-q">"</span>
+  <p class="tc-txt">${t.t}</p>
+  <div class="tc-bot">
+    <div class="tc-av">${t.n[0]}</div>
+    <div>
+      <div class="tc-name">${t.n}</div>
+      <div class="tc-loc">📍 ${t.c}</div>
+      <div class="tc-stars">${'★'.repeat(t.s)}</div>
+    </div>
+  </div>
+</div>`).join('');
+
+/* ── SCROLL REVEAL ── */
+const obs = new IntersectionObserver(entries => {
+  entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); obs.unobserve(e.target); } });
+}, { threshold: 0.07, rootMargin: '0px 0px -30px 0px' });
+document.querySelectorAll('.rv,.rv-l,.rv-r').forEach(el => obs.observe(el));
+
+/* ── SERVICE SEARCH ── */
+function filterSvc() {
+  const q = document.getElementById('svcSearch').value.toLowerCase();
+  document.querySelectorAll('[data-svc]').forEach(c => {
+    c.style.display = c.textContent.toLowerCase().includes(q) ? '' : 'none';
+  });
+}
+
+/* ── MODAL ── */
+function openModal(title, price, desc, features) {
+  document.getElementById('mTitle').textContent = title;
+  document.getElementById('mPrice').textContent = price;
+  document.getElementById('mDesc').textContent = desc;
+  document.getElementById('mFeatures').innerHTML = features.map(f => `<li>${f}</li>`).join('');
+  document.getElementById('mCta').href = 'https://wa.me/2250504003494?text=' + encodeURIComponent(`Bonjour Shepha Shop ! Je veux commander : ${title} (${price})`);
+  const m = document.getElementById('modal');
+  m.style.display = 'flex'; requestAnimationFrame(() => m.classList.add('on'));
+}
+function closeModal() {
+  const m = document.getElementById('modal');
+  m.classList.remove('on'); setTimeout(() => m.style.display = 'none', 320);
+}
+window.addEventListener('click', e => { if (e.target.id === 'modal') closeModal(); });
+window.addEventListener('keydown', e => { if (e.key === 'Escape') closeModal(); });
+
+/* ── CONTACT FORM ── */
+function sendForm(e) {
+  e.preventDefault();
+  const f = e.target;
+  const vals = [...f.querySelectorAll('input,select,textarea')].map(i => i.value);
+  const txt = `Bonjour Shepha Shop !\n\nNom: ${vals[0]} ${vals[1]}\nTél: ${vals[2]}\nService: ${vals[3]}\nMessage: ${vals[4]}`;
+  document.getElementById('contactForm').style.display = 'none';
+  document.getElementById('formOk').style.display = 'block';
+  setTimeout(() => {
+    window.open('https://wa.me/2250504003494?text=' + encodeURIComponent(txt), '_blank');
+  }, 800);
+}
+</script>
+</body>
+</html>
